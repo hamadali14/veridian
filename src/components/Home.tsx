@@ -8,6 +8,7 @@ import { BookOpen, Award, GraduationCap, ShieldCheck, ArrowRight, Compass, HardH
 import Logo from "./Logo";
 import { COURSES } from "../data/courses";
 import { motion } from "motion/react";
+import CourseThumbnail from "./CourseThumbnail";
 
 interface HomeProps {
   onNavigate: (view: string, courseId?: string) => void;
@@ -203,8 +204,11 @@ export default function Home({ onNavigate, onOpenAuth }: HomeProps) {
                 id={`featured-card-${course.id}`}
                 key={course.id}
                 onClick={() => onNavigate("course-detail", course.id)}
-                className="bg-white border border-gray-100/80 rounded-xl shadow-[0_10px_40px_-15px_rgba(11,31,58,0.08)] hover:shadow-[0_12px_45px_-12px_rgba(11,31,58,0.12)] hover:-translate-y-1 hover:border-[#C9A227]/40 transition-all cursor-pointer flex flex-col group h-full"
+                className="bg-white border border-gray-100/80 rounded-xl overflow-hidden shadow-[0_10px_40px_-15px_rgba(11,31,58,0.08)] hover:shadow-[0_12px_45px_-12px_rgba(11,31,58,0.12)] hover:-translate-y-1 hover:border-[#C9A227]/40 transition-all cursor-pointer flex flex-col group h-full"
               >
+                {/* Course Abstract Thumbnail */}
+                <CourseThumbnail courseId={course.id} department={course.department} aspectRatio="16:9" />
+
                 {/* Course Header */}
                 <div className="p-8 border-b border-gray-50 flex-grow">
                   <div className="flex justify-between items-start gap-4">

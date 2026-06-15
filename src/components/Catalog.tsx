@@ -7,6 +7,7 @@ import React, { useState, useMemo } from "react";
 import { BookOpen, Search, Filter, SlidersHorizontal, ArrowUpRight, GraduationCap, Clock, Award } from "lucide-react";
 import { COURSES } from "../data/courses";
 import { Difficulty } from "../types";
+import CourseThumbnail from "./CourseThumbnail";
 
 interface CatalogProps {
   onNavigate: (view: string, courseId?: string) => void;
@@ -165,8 +166,8 @@ export default function Catalog({ onNavigate }: CatalogProps) {
                 className="bg-white border border-gray-100/80 rounded-xl overflow-hidden hover:-translate-y-1 transition-all shadow-[0_10px_40px_-15px_rgba(11,31,58,0.08)] hover:shadow-[0_12px_45px_-12px_rgba(11,31,58,0.12)] hover:border-[#C9A227]/40 flex flex-col cursor-pointer group"
               >
                 
-                {/* Visual Accent header */}
-                <div className="h-1.5 bg-[#0B1F3A] group-hover:bg-[#C9A227] transition-colors" />
+                {/* Course Abstract Thumbnail */}
+                <CourseThumbnail courseId={course.id} department={course.department} aspectRatio="16:9" />
 
                 {/* Main Content */}
                 <div className="p-8 flex-grow flex flex-col justify-between">

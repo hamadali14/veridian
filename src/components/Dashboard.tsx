@@ -31,6 +31,7 @@ import { storage, subscribeToDBUpdates } from "../lib/storage";
 import { Course, CourseEnrollment, Certificate, PaymentInvoice, SupportTicket } from "../types";
 import AssessmentConsole from "./AssessmentConsole";
 import CertificateViewer from "./CertificateViewer";
+import CourseThumbnail from "./CourseThumbnail";
 
 interface DashboardProps {
   onNavigate: (view: string) => void;
@@ -472,46 +473,50 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
                             <div
                               id={`active-enrol-${courseDetails.id}`}
                               key={en.id}
-                              className="bg-white border border-gray-200 rounded-sm p-6 shadow-xs flex flex-col justify-between hover:border-gray-300 hover:shadow-md transition-all gap-6"
+                              className="bg-white border border-gray-100 rounded-xl overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
                             >
-                              <div className="space-y-3">
-                                <div className="flex justify-between items-start gap-4">
-                                  <span className="text-[10px] bg-gray-50 px-2 py-1 text-gray-500 font-sans uppercase font-medium">{courseDetails.department}</span>
-                                  {en.isCompleted ? (
-                                    <span className="text-[10px] bg-green-50 text-green-700 font-bold px-2.5 py-1">ACCREDITED EXCELLENT</span>
-                                  ) : (
-                                    <span className="text-[10px] bg-amber-50 text-amber-700 font-bold px-2.5 py-1">STUDY TERM ACTIVE</span>
-                                  )}
+                              <CourseThumbnail courseId={courseDetails.id} department={courseDetails.department} aspectRatio="16:9" />
+                              
+                              <div className="p-6 flex-grow flex flex-col justify-between gap-6">
+                                <div className="space-y-3">
+                                  <div className="flex justify-between items-start gap-4">
+                                    <span className="text-[10px] bg-gray-50 px-2 py-1 text-gray-500 font-sans uppercase font-medium">{courseDetails.department}</span>
+                                    {en.isCompleted ? (
+                                      <span className="text-[10px] bg-green-50 text-green-700 font-bold px-2.5 py-1">ACCREDITED EXCELLENT</span>
+                                    ) : (
+                                      <span className="text-[10px] bg-amber-50 text-amber-700 font-bold px-2.5 py-1">STUDY TERM ACTIVE</span>
+                                    )}
+                                  </div>
+                                  
+                                  <h3 className="font-serif text-lg font-semibold text-[#0B1F3A] line-clamp-2 leading-snug">{courseDetails.title}</h3>
+                                  <p className="text-xs text-gray-400 font-light leading-relaxed line-clamp-2">{courseDetails.shortDescription}</p>
                                 </div>
-                                
-                                <h3 className="font-serif text-lg font-semibold text-[#0B1F3A] line-clamp-2 leading-snug">{courseDetails.title}</h3>
-                                <p className="text-xs text-gray-400 font-light leading-relaxed line-clamp-2">{courseDetails.shortDescription}</p>
-                              </div>
 
-                              {/* Progress bar info */}
-                              <div className="space-y-2">
-                                <div className="flex justify-between items-center text-xs text-gray-400 font-sans">
-                                  <span>Curriculum progress:</span>
-                                  <strong className="text-gray-800">{en.progressPercentage}% complete</strong>
+                                {/* Progress bar info */}
+                                <div className="space-y-2">
+                                  <div className="flex justify-between items-center text-xs text-gray-400 font-sans">
+                                    <span>Curriculum progress:</span>
+                                    <strong className="text-gray-800">{en.progressPercentage}% complete</strong>
+                                  </div>
+                                  <div className="w-full bg-gray-100 h-1.5 rounded-full overflow-hidden">
+                                    <div className="bg-[#C9A227] h-full transition-all duration-300" style={{ width: `${en.progressPercentage}%` }} />
+                                  </div>
                                 </div>
-                                <div className="w-full bg-gray-100 h-1.5 rounded-full overflow-hidden">
-                                  <div className="bg-[#C9A227] h-full transition-all duration-300" style={{ width: `${en.progressPercentage}%` }} />
-                                </div>
-                              </div>
 
-                              <div className="flex justify-between items-center gap-4 border-t border-gray-100 pt-4">
-                                <span className="text-xs text-gray-400 font-light font-mono italic">Reg: {new Date(en.enrolledAt).toLocaleDateString()}</span>
-                                <button
-                                  id={`study-hub-trigger-${courseDetails.id}`}
-                                  onClick={() => {
-                                    setActiveLearningCourse(courseDetails);
-                                    setLearningWeekIndex(1);
-                                    setActiveLessonId(null);
-                                  }}
-                                  className="bg-[#0B1F3A] hover:bg-[#0b1f3a]/90 text-white font-sans text-xs uppercase tracking-widest font-semibold px-5 py-3 transition-colors cursor-pointer"
-                                >
-                                  Open Study Hub
-                                </button>
+                                <div className="flex justify-between items-center gap-4 border-t border-gray-100 pt-4">
+                                  <span className="text-xs text-gray-400 font-light font-mono italic">Reg: {new Date(en.enrolledAt).toLocaleDateString()}</span>
+                                  <button
+                                    id={`study-hub-trigger-${courseDetails.id}`}
+                                    onClick={() => {
+                                      setActiveLearningCourse(courseDetails);
+                                      setLearningWeekIndex(1);
+                                      setActiveLessonId(null);
+                                    }}
+                                    className="bg-[#0B1F3A] hover:bg-[#0b1f3a]/90 text-white font-sans text-xs uppercase tracking-widest font-semibold px-5 py-3 transition-colors cursor-pointer"
+                                  >
+                                    Open Study Hub
+                                  </button>
+                                </div>
                               </div>
 
                             </div>

@@ -8,6 +8,7 @@ import { BookOpen, Calendar, HelpCircle, ArrowRight, ShieldCheck, Sparkles, X, C
 import { Course } from "../types";
 import { COURSES } from "../data/courses";
 import { storage, subscribeToDBUpdates } from "../lib/storage";
+import CourseThumbnail from "./CourseThumbnail";
 
 interface CourseDetailProps {
   courseId: string;
@@ -142,49 +143,59 @@ export default function CourseDetail({ courseId, onNavigate, onOpenAuth }: Cours
             </div>
 
             {/* Active Side CTA card */}
-            <div className="lg:col-span-4 bg-white border border-gray-100/80 p-8 rounded-xl shadow-[0_10px_40px_-15px_rgba(11,31,58,0.08)] space-y-6">
+            <div className="lg:col-span-4 bg-white border border-gray-100/80 rounded-xl overflow-hidden shadow-[0_10px_40px_-15px_rgba(11,31,58,0.08)] flex flex-col">
               
-              <div className="space-y-1">
-                <span className="text-[10px] uppercase font-bold tracking-widest text-[#C9A227]">Academic Register</span>
-                <p className="text-2xl font-serif font-bold text-[#0B1F3A]">€{course.priceEUR.toLocaleString()} <span className="text-xs text-gray-400 font-sans font-normal">EUR tuition</span></p>
+              {/* Abstract Course Thumbnail */}
+              <CourseThumbnail courseId={course.id} department={course.department} aspectRatio="16:9" />
+
+              <div className="p-8 space-y-6 flex-grow flex flex-col justify-between">
+                <div>
+                  <div className="space-y-1">
+                    <span className="text-[10px] uppercase font-bold tracking-widest text-[#C9A227]">Academic Register</span>
+                    <p className="text-2xl font-serif font-bold text-[#0B1F3A]">€{course.priceEUR.toLocaleString()} <span className="text-xs text-gray-400 font-sans font-normal">EUR tuition</span></p>
+                  </div>
+
+                  <div className="text-xs text-gray-400 font-light space-y-2 leading-relaxed mt-4">
+                    <p className="flex items-start gap-2">
+                      <span className="text-[#C9A227] mt-0.5 font-bold">✓</span>
+                      <span>100% digital validation registry code issues.</span>
+                    </p>
+                    <p className="flex items-start gap-2">
+                      <span className="text-[#C9A227] mt-0.5 font-bold">✓</span>
+                      <span>Direct assessment grading feedback.</span>
+                    </p>
+                    <p className="flex items-start gap-2">
+                      <span className="text-[#C9A227] mt-0.5 font-bold">✓</span>
+                      <span>Theoretical treatises reviewed by Faculty.</span>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="space-y-4 pt-4">
+                  {isEnrolled ? (
+                    <button
+                      id="det-go-dash-btn"
+                      onClick={() => onNavigate("dashboard")}
+                      className="w-full bg-[#0B1F3A] text-white hover:bg-[#0B1F3A]/90 py-4.5 text-xs font-sans font-medium tracking-widest uppercase transition-colors text-center block cursor-pointer font-semibold"
+                    >
+                      Enter Course Dashboard
+                    </button>
+                  ) : (
+                    <button
+                      id="det-enroll-trigger"
+                      onClick={handleEnrollClick}
+                      className="w-full bg-[#C9A227] hover:bg-[#b08d20] text-[#0B1F3A] py-4.5 text-xs font-sans font-semibold tracking-widest uppercase transition-colors text-center block cursor-pointer"
+                    >
+                      Secure Direct Registration
+                    </button>
+                  )}
+
+                  <p className="text-[10px] text-center text-gray-300 font-serif italic">
+                    Secure SSL connection. Payments managed via Stripe.
+                  </p>
+                </div>
+
               </div>
-
-              <div className="text-xs text-gray-400 font-light space-y-2 leading-relaxed">
-                <p className="flex items-start gap-2">
-                  <span className="text-[#C9A227] mt-0.5 font-bold">✓</span>
-                  <span>100% digital validation registry code issues.</span>
-                </p>
-                <p className="flex items-start gap-2">
-                  <span className="text-[#C9A227] mt-0.5 font-bold">✓</span>
-                  <span>Direct assessment grading feedback.</span>
-                </p>
-                <p className="flex items-start gap-2">
-                  <span className="text-[#C9A227] mt-0.5 font-bold">✓</span>
-                  <span>Theoretical treatises reviewed by Faculty.</span>
-                </p>
-              </div>
-
-              {isEnrolled ? (
-                <button
-                  id="det-go-dash-btn"
-                  onClick={() => onNavigate("dashboard")}
-                  className="w-full bg-[#0B1F3A] text-white hover:bg-[#0B1F3A]/90 py-4.5 text-xs font-sans font-medium tracking-widest uppercase transition-colors text-center block cursor-pointer"
-                >
-                  Enter Course Dashboard
-                </button>
-              ) : (
-                <button
-                  id="det-enroll-trigger"
-                  onClick={handleEnrollClick}
-                  className="w-full bg-[#C9A227] hover:bg-[#b08d20] text-[#0B1F3A] py-4.5 text-xs font-sans font-semibold tracking-widest uppercase transition-colors text-center block cursor-pointer"
-                >
-                  Secure Direct Registration
-                </button>
-              )}
-
-              <p className="text-[10px] text-center text-gray-300 font-serif italic">
-                Secure SSL connection. Payments managed via Stripe.
-              </p>
 
             </div>
 
