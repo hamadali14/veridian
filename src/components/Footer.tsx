@@ -5,6 +5,7 @@
 
 import React, { useState } from "react";
 import { Landmark, Scale, ShieldCheck, Mail, Printer } from "lucide-react";
+import Logo from "./Logo";
 
 interface FooterProps {
   onNavigate: (view: string) => void;
@@ -29,19 +30,7 @@ export default function Footer({ onNavigate }: FooterProps) {
           
           {/* Identity column */}
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="bg-[#0B1F3A] text-[#C9A227] p-2 rounded-sm border border-[#C9A227]/30">
-                <Landmark size={20} />
-              </div>
-              <div>
-                <span className="font-serif text-base text-white tracking-widest font-semibold block uppercase">
-                  Veridian
-                </span>
-                <span className="text-[9px] tracking-widest text-[#C9A227] font-semibold block uppercase">
-                  University Board
-                </span>
-              </div>
-            </div>
+            <Logo size={36} showText={true} variant="dark" />
             
             <p className="text-xs text-gray-400 leading-relaxed font-light">
               Elegance, rigor, and verified validation. Providing international post-graduate instruction designed for strict scientific competence.
@@ -102,7 +91,7 @@ export default function Footer({ onNavigate }: FooterProps) {
               <div className="flex gap-2.5 items-start text-[11px] text-gray-400 font-light leading-relaxed">
                 <Scale size={16} className="text-[#C9A227] shrink-0 mt-0.5" />
                 <span>
-                  <strong>Legal Status:</strong> Credentials issued by this ledger certify internal technical validation by Veridian University.
+                  <strong>Legal Status:</strong> Credentials issued by this ledger certify internal technical validation by Veridien University.
                 </span>
               </div>
               <div className="flex gap-2.5 items-start text-[11px] text-gray-400 font-light leading-relaxed">
@@ -118,7 +107,7 @@ export default function Footer({ onNavigate }: FooterProps) {
 
         {/* Bottom row */}
         <div className="pt-8 flex flex-col md:flex-row justify-between items-center text-[11px] text-gray-400 font-light">
-          <p>© {new Date().getFullYear()} Veridian University. All rights reserved. Registered under global structural code No. 892-V.</p>
+          <p>© {new Date().getFullYear()} Veridien University. All rights reserved. Registered under global structural code No. 892-V.</p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             <span className="hover:text-white transition-colors cursor-pointer">Syllabus Guidelines</span>
             <span className="hover:text-white transition-colors cursor-pointer">Sovereign Treaty Disputes</span>

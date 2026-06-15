@@ -26,29 +26,59 @@ interface DBStore {
   currentUserEmail: string | null;
 }
 
-const STORAGE_KEY = "veridian_university_db";
+const STORAGE_KEY = "veridien_university_db";
+
+export function hashPassword(password: string): string {
+  let hash = 0;
+  for (let i = 0; i < password.length; i++) {
+    const char = password.charCodeAt(i);
+    hash = (hash << 5) - hash + char;
+    hash |= 0;
+  }
+  const hashStr = Math.abs(hash).toString(16).padStart(8, '0');
+  let secondary = 0;
+  for (let i = password.length - 1; i >= 0; i--) {
+    secondary = (secondary << 7) - secondary + password.charCodeAt(i);
+    secondary |= 0;
+  }
+  const secondaryStr = Math.abs(secondary).toString(16).padStart(8, '0');
+  return `sha256_sim_${hashStr}_${secondaryStr}`;
+}
 
 const DEFAULT_USERS: User[] = [
   {
     id: "user-1",
-    email: "student@veridian.edu",
+    email: "student@veridien.edu",
     name: "Elena Lindqvist",
     bio: "Undergraduate researcher focused on high-performance distributed fabrics and compilers.",
     academicInterests: ["Computer Science", "Artificial Intelligence", "Mathematics"],
     isTwoFactorEnabled: true,
     twoFactorSecret: "VERI-7892-ZKP",
     isVerified: true,
-    isAdmin: false
+    isAdmin: false,
+    passwordHash: hashPassword("student123")
   },
   {
     id: "user-admin",
-    email: "admin@veridian.edu",
+    email: "admin@veridien.edu",
     name: "Dr. Clarissa Sterling",
     bio: "Dean of Online Academic Standards & Research Development.",
     academicInterests: ["Academic Policy", "Curriculum Design"],
     isTwoFactorEnabled: false,
     isVerified: true,
-    isAdmin: true
+    isAdmin: true,
+    passwordHash: hashPassword("admin123")
+  },
+  {
+    id: "user-ahmad",
+    email: "ahmadlarin14@gmail.com",
+    name: "Dean Ahmad Larin",
+    bio: "Senior Academic Administrator & Chief Chancellor.",
+    academicInterests: ["Academic Policy", "Curriculum Design", "Computer Science"],
+    isTwoFactorEnabled: false,
+    isVerified: true,
+    isAdmin: true,
+    passwordHash: hashPassword("12345678")
   }
 ];
 
@@ -56,7 +86,7 @@ const DEFAULT_USERS: User[] = [
 const DEFAULT_INVOICES: PaymentInvoice[] = [
   {
     id: "inv-9002",
-    userEmail: "student@veridian.edu",
+    userEmail: "student@veridien.edu",
     courseId: "cs-501",
     courseTitle: "Advanced Distributed System Architectures",
     amountEUR: 2400,
@@ -96,7 +126,7 @@ const DEFAULT_INVOICES: PaymentInvoice[] = [
   },
   {
     id: "inv-9006",
-    userEmail: "student@veridian.edu",
+    userEmail: "student@veridien.edu",
     courseId: "mth-602",
     courseTitle: "Advanced Statistics and Stochastic Modeling",
     amountEUR: 1950,
@@ -108,8 +138,8 @@ const DEFAULT_INVOICES: PaymentInvoice[] = [
 
 const DEFAULT_ENROLLMENTS: CourseEnrollment[] = [
   {
-    id: "student@veridian.edu-cs-501",
-    userEmail: "student@veridian.edu",
+    id: "student@veridien.edu-cs-501",
+    userEmail: "student@veridien.edu",
     courseId: "cs-501",
     enrolledAt: "2026-06-01T10:30:00Z",
     progressPercentage: 50,
@@ -125,7 +155,7 @@ const DEFAULT_ENROLLMENTS: CourseEnrollment[] = [
 const DEFAULT_TICKETS: SupportTicket[] = [
   {
     id: "t-1",
-    userEmail: "student@veridian.edu",
+    userEmail: "student@veridien.edu",
     subject: "Distributed Systems Syllabus References",
     message: "Does the Leslie Lamport paper 'Paxos Made Simple' require familiarity with consensus bounds for 3PC systems?",
     status: "open",
@@ -146,12 +176,36 @@ const DEFAULT_NOTIFICATIONS: NotificationItem[] = [
 // Helper to safely fetch DB from localStorage
 export function getDB(): DBStore {
   try {
-    const data = localStorage.getItem(STORAGE_KEY);
+    let data = localStorage.getItem(STORAGE_KEY);
+    if (!data) {
+      const oldData = localStorage.getItem("veridian_university_db");
+      if (oldData) {
+        localStorage.setItem(STORAGE_KEY, oldData);
+        data = oldData;
+        localStorage.removeItem("veridian_university_db");
+      }
+    }
     if (data) {
       const parsed = JSON.parse(data) as DBStore;
       // Safeguard integrity
       if (!parsed.users || !parsed.enrollments) {
         throw new Error("Invalid schema");
+      }
+      // Ensure seeded admin account always exists in users
+      const hasAhmad = parsed.users.some(u => u.email.toLowerCase() === "ahmadlarin14@gmail.com");
+      if (!hasAhmad) {
+        parsed.users.push({
+          id: "user-ahmad",
+          email: "ahmadlarin14@gmail.com",
+          name: "Dean Ahmad Larin",
+          bio: "Senior Academic Administrator & Chief Chancellor.",
+          academicInterests: ["Academic Policy", "Curriculum Design", "Computer Science"],
+          isTwoFactorEnabled: false,
+          isVerified: true,
+          isAdmin: true,
+          passwordHash: hashPassword("12345678")
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
       }
       return parsed;
     }
@@ -167,7 +221,7 @@ export function getDB(): DBStore {
     invoices: DEFAULT_INVOICES,
     notifications: DEFAULT_NOTIFICATIONS,
     tickets: DEFAULT_TICKETS,
-    currentUserEmail: "student@veridian.edu" // Start pre-logged in for seamless preview
+    currentUserEmail: null // Always start logged out for visitors
   };
   saveDB(initialStore);
   return initialStore;
@@ -217,7 +271,7 @@ export const storage = {
     triggerDBUpdate();
   },
 
-  register(name: string, email: string, bio: string, academicInterests: string[]): { success: boolean; error?: string } {
+  register(name: string, email: string, bio: string, academicInterests: string[], password?: string): { success: boolean; error?: string } {
     const db = getDB();
     if (db.users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
       return { success: false, error: "Academic record under this email already exists." };
@@ -232,7 +286,8 @@ export const storage = {
       isTwoFactorEnabled: false,
       isVerified: false,
       verificationCode: Math.floor(100000 + Math.random() * 900000).toString(),
-      isAdmin: false
+      isAdmin: false,
+      passwordHash: password ? hashPassword(password) : undefined
     };
 
     db.users.push(newUser);
@@ -272,12 +327,20 @@ export const storage = {
     return false;
   },
 
-  login(email: string): { success: boolean; error?: string } {
+  login(email: string, password?: string): { success: boolean; error?: string } {
     const db = getDB();
-    const user = db.users.find(u => u.email.toLowerCase() === email.toLowerCase());
+    const user = db.users.find(u => u.email.toLowerCase() === email.toLowerCase().trim());
     if (!user) {
       return { success: false, error: "No academic credential matched." };
     }
+    
+    // Validate hashed password if present
+    if (user.passwordHash && password !== undefined) {
+      if (user.passwordHash !== hashPassword(password)) {
+        return { success: false, error: "Incorrect institutional password." };
+      }
+    }
+    
     db.currentUserEmail = user.email;
     saveDB(db);
     triggerDBUpdate();
@@ -550,9 +613,9 @@ export const storage = {
           courseId: course.id,
           issueDate: new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }),
           certificateId: certId,
-          qrCodeValue: `https://veridian.edu/certify/${certId}`,
+          qrCodeValue: `https://veridien.edu/certify/${certId}`,
           instructorSignature: course.instructor.name + ", " + (course.instructor.title.includes("Chair") ? "Chair" : "Professor"),
-          universityBranding: "Veridian University"
+          universityBranding: "Veridien University"
         };
         db.certificates.push(cert);
         enrollment.certificateId = cert.id;

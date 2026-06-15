@@ -6,6 +6,7 @@
 import React, { useState, useEffect } from "react";
 import { BookOpen, User, Bell, LogOut, ShieldAlert, FileCheck, Landmark } from "lucide-react";
 import { storage, subscribeToDBUpdates } from "../lib/storage";
+import Logo from "./Logo";
 
 interface NavbarProps {
   currentView: string;
@@ -45,19 +46,7 @@ export default function Navbar({ currentView, onNavigate, onOpenAuth }: NavbarPr
           
           {/* Logo & Brand */}
           <div className="flex items-center cursor-pointer" onClick={() => onNavigate("home")}>
-            <div className="flex items-center gap-3">
-              <div className="bg-[#0B1F3A] text-[#C9A227] p-2.5 rounded-sm shadow-xs border border-[#C9A227]/20">
-                <Landmark size={22} className="stroke-[1.5]" />
-              </div>
-              <div>
-                <span className="font-serif text-lg tracking-widest text-[#0B1F3A] font-semibold block uppercase">
-                  Veridian
-                </span>
-                <span className="font-sans text-[10px] tracking-widest text-gray-400 block uppercase font-medium">
-                  University
-                </span>
-              </div>
-            </div>
+            <Logo size={36} showText={true} variant="gold" />
           </div>
 
           {/* Nav Items */}

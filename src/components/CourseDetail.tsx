@@ -502,7 +502,7 @@ export default function CourseDetail({ courseId, onNavigate, onOpenAuth }: Cours
             </form>
 
             <span className="text-[10px] text-center text-gray-400 block font-light leading-relaxed">
-              Standard TLS encryption. Your payment is compiled securely on Stripe servers in reference to Veridian. Refund window is open up to 7 days.
+              Standard TLS encryption. Your payment is compiled securely on Stripe servers in reference to Veridien. Refund window is open up to 7 days.
             </span>
 
           </div>

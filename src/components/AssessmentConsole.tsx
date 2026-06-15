@@ -186,7 +186,7 @@ export default function AssessmentConsole({ course, enrollment, assessmentType, 
           </button>
           
           <div className="text-center font-serif">
-            <span className="text-[#C9A227] tracking-widest uppercase block text-[9px] font-bold">Veridian Assessment Portal</span>
+            <span className="text-[#C9A227] tracking-widest uppercase block text-[9px] font-bold">Veridien Assessment Portal</span>
             <span className="text-sm font-semibold">{course.title}</span>
           </div>
 
@@ -228,7 +228,7 @@ export default function AssessmentConsole({ course, enrollment, assessmentType, 
               </h3>
               <p className="text-gray-400 text-sm font-light max-w-md mx-auto">
                 {isPassed
-                  ? "Your performance successfully satisfies Veridian standards. Your grade records have been securely written to the local university registers."
+                  ? "Your performance successfully satisfies Veridien standards. Your grade records have been securely written to the local university registers."
                   : "Your performance fell short of the strict 80% passing standard. You must review the required weekly readings list and complete this session again."}
               </p>
             </div>
@@ -306,7 +306,7 @@ export default function AssessmentConsole({ course, enrollment, assessmentType, 
                 
                 <div className="bg-gray-800/40 p-6 border-l-2 border-[#C9A227] text-xs space-y-2 font-light text-gray-300 leading-relaxed">
                   <p><strong>Writing Command:</strong> Design an rigorous critical evaluation describing how the selected topic impacts current mathematical research paradigms.</p>
-                  <p><strong>Rigor standard:</strong> Minimal threshold: 100 words length. Essays are compiled and automatically evaluated by Veridian's text verification software.</p>
+                  <p><strong>Rigor standard:</strong> Minimal threshold: 100 words length. Essays are compiled and automatically evaluated by Veridien's text verification software.</p>
                 </div>
 
                 <div className="space-y-2">

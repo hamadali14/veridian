@@ -60,7 +60,7 @@ export default function VerifyPortal() {
             </div>
           </div>
           <span className="text-[10px] tracking-widest text-[#C9A227] font-bold block uppercase font-mono">Academic Ledger Audit</span>
-          <h1 className="font-serif text-3xl md:text-4xl font-medium tracking-tight text-[#0B1F3A]">Veridian Certificate Verification</h1>
+          <h1 className="font-serif text-3xl md:text-4xl font-medium tracking-tight text-[#0B1F3A]">Veridien Certificate Verification</h1>
           <p className="text-gray-400 text-xs max-w-lg mx-auto font-light leading-relaxed">
             Search our digital cryptographically-logged registry to authenticate student achievements and coursework validation profiles directly.
           </p>
@@ -127,7 +127,7 @@ export default function VerifyPortal() {
               </div>
               <div className="border border-gray-100/80 p-6 space-y-3 bg-white rounded-xl shadow-[0_10px_40px_-15px_rgba(11,31,58,0.08)] hover:-translate-y-0.5 transition-all">
                 <h4 className="font-serif font-bold text-[#0B1F3A]">Verification Disclaimers</h4>
-                <p className="font-light leading-relaxed">Academic degrees verify course qualifications issued strictly by Veridian. We maintain transparent private operations and do not issue accredited state certifications.</p>
+                <p className="font-light leading-relaxed">Academic degrees verify course qualifications issued strictly by Veridien. We maintain transparent private operations and do not issue accredited state certifications.</p>
               </div>
             </div>
           )}

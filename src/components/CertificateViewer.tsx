@@ -6,6 +6,7 @@
 import React, { useRef } from "react";
 import { Landmark, Printer, Download, Share2, ShieldCheck } from "lucide-react";
 import { Certificate } from "../types";
+import Logo from "./Logo";
 
 interface CertificateViewerProps {
   certificate: Certificate;
@@ -89,13 +90,8 @@ export default function CertificateViewer({ certificate, onClose, standalone = f
 
         {/* Crest */}
         <div className="flex justify-center flex-col items-center">
-          <div className="bg-[#0B1F3A] p-3 text-[#C9A227] rounded-full border border-[#C9A227]/30 shadow-md">
-            <Landmark size={32} className="stroke-[1.2]" />
-          </div>
-          <p className="font-serif text-[10px] tracking-widest text-[#0B1F3A] font-semibold uppercase mt-4">
-            Veridian University
-          </p>
-          <div className="h-0.5 w-16 bg-[#C9A227] mt-2"></div>
+          <Logo size={60} showText={true} horizontal={false} variant="gold" />
+          <div className="h-0.5 w-24 bg-[#C9A227]/70 mt-4"></div>
         </div>
 
         {/* Certificate title statements */}
@@ -130,7 +126,7 @@ export default function CertificateViewer({ certificate, onClose, standalone = f
           {/* Golden Seal stamp */}
           <div className="hidden sm:flex justify-center items-center">
             <div className="w-18 h-18 rounded-full border-2 border-dashed border-[#C9A227]/70 flex items-center justify-center text-[#C9A227] font-semibold text-[10px] tracking-widest uppercase font-serif rotate-[-12deg] select-none p-1">
-              <span className="text-center">Veridian Board Seal</span>
+              <span className="text-center">Veridien Board Seal</span>
             </div>
           </div>
 

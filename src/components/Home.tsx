@@ -5,6 +5,7 @@
 
 import React from "react";
 import { BookOpen, Award, GraduationCap, ShieldCheck, ArrowRight, Compass, HardHat, ShieldAlert, Library, Sparkles, Landmark } from "lucide-react";
+import Logo from "./Logo";
 import { COURSES } from "../data/courses";
 import { motion } from "motion/react";
 
@@ -50,7 +51,7 @@ export default function Home({ onNavigate, onOpenAuth }: HomeProps) {
 
             {/* Description */}
             <p className="text-gray-500 text-base md:text-lg max-w-2xl leading-relaxed font-light">
-              Welcome to Veridian University. We host uncompromisingly difficult, graduate-level instruction in systems infrastructure, stochastic statistics, transnational commercial doctrine, and molecular oncology. Zero social networks; zero casual learning. Only verifiable, digital proof of physical knowledge.
+              Welcome to Veridien University. We host uncompromisingly difficult, graduate-level instruction in systems infrastructure, stochastic statistics, transnational commercial doctrine, and molecular oncology. Zero social networks; zero casual learning. Only verifiable, digital proof of physical knowledge.
             </p>
 
             {/* Buttons */}
@@ -78,8 +79,8 @@ export default function Home({ onNavigate, onOpenAuth }: HomeProps) {
         </div>
 
         {/* Decorative corner seal */}
-        <div className="absolute right-[-100px] bottom-[-50px] opacity-10 select-none pointer-events-none hidden lg:block">
-          <Landmark size={480} className="text-[#0B1F3A]" />
+        <div className="absolute right-[-100px] bottom-[-50px] opacity-[0.06] select-none pointer-events-none hidden lg:block">
+          <Logo size={420} showText={false} variant="gold" />
         </div>
       </section>
 
@@ -91,7 +92,7 @@ export default function Home({ onNavigate, onOpenAuth }: HomeProps) {
             
             <div className="lg:col-span-4 border-l-2 border-[#C9A227] pl-8 space-y-4">
               <span className="text-[11px] tracking-widest text-[#C9A227] font-bold uppercase block">
-                The Veridian Charter
+                The Veridien Charter
               </span>
               <h2 className="font-serif text-3xl font-medium tracking-tight text-[#0B1F3A]">
                 Excellence with Absolute Proof
@@ -100,7 +101,7 @@ export default function Home({ onNavigate, onOpenAuth }: HomeProps) {
 
             <div className="lg:col-span-8">
               <p className="text-gray-500 font-light leading-relaxed text-base md:text-lg mb-6">
-                Unlike traditional, volume-based educational distributors, Veridian University is structured around singular competence verification. Each course represents a highly structured academic milestone designed by research directors.
+                Unlike traditional, volume-based educational distributors, Veridien University is structured around singular competence verification. Each course represents a highly structured academic milestone designed by research directors.
               </p>
               <p className="text-gray-500 font-light leading-relaxed text-base">
                 Our grading software maintains automated compilations, mathematical reviews, and multi-layered assessments. A graduate-level validation coefficient of <strong>80%</strong> is our minimum standard. Only those who verify are logged in our digital registry.

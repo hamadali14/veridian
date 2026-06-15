@@ -5,7 +5,8 @@
 
 import React, { useState } from "react";
 import { X, ArrowRight, ShieldCheck, Lock, Landmark } from "lucide-react";
-import { storage } from "../lib/storage";
+import { storage, hashPassword } from "../lib/storage";
+import Logo from "./Logo";
 
 interface AuthModalProps {
   onClose: () => void;
@@ -15,6 +16,7 @@ interface AuthModalProps {
 export default function AuthModal({ onClose, onSuccess }: AuthModalProps) {
   const [isLoginView, setIsLoginView] = useState(true);
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [bio, setBio] = useState("");
   const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
@@ -48,8 +50,8 @@ export default function AuthModal({ onClose, onSuccess }: AuthModalProps) {
     setErrorMsg("");
 
     if (isLoginView) {
-      if (!email.trim()) {
-        setErrorMsg("Email address is required.");
+      if (!email.trim() || !password.trim()) {
+        setErrorMsg("Email address and password are required.");
         return;
       }
 
@@ -57,6 +59,12 @@ export default function AuthModal({ onClose, onSuccess }: AuthModalProps) {
       const user = db.users.find(u => u.email.toLowerCase() === email.toLowerCase().trim());
       if (!user) {
         setErrorMsg("No matching student credential verified.");
+        return;
+      }
+
+      // Check password matches
+      if (user.passwordHash && user.passwordHash !== hashPassword(password.trim())) {
+        setErrorMsg("Incorrect secret credential password.");
         return;
       }
 
@@ -68,16 +76,16 @@ export default function AuthModal({ onClose, onSuccess }: AuthModalProps) {
       }
 
       // Login directly
-      storage.login(email.trim());
+      storage.login(email.trim(), password.trim());
       onSuccess();
     } else {
       // Register
-      if (!name.trim() || !email.trim() || !bio.trim()) {
-        setErrorMsg("All information parameters are required.");
+      if (!name.trim() || !email.trim() || !bio.trim() || !password.trim()) {
+        setErrorMsg("All information parameters and password are required.");
         return;
       }
 
-      const res = storage.register(name.trim(), email.trim(), bio.trim(), selectedInterests);
+      const res = storage.register(name.trim(), email.trim(), bio.trim(), selectedInterests, password.trim());
       if (res.success) {
         onSuccess();
       } else {
@@ -156,18 +164,15 @@ export default function AuthModal({ onClose, onSuccess }: AuthModalProps) {
           <div className="space-y-6">
             
             {/* Logo */}
-            <div className="text-center space-y-1">
-              <div className="flex justify-center text-[#0B1F3A]">
-                <Landmark size={32} className="stroke-[1.5]" />
-              </div>
-              <span className="font-serif text-sm tracking-widest text-[#0B1F3A] block uppercase font-bold">Veridian Ledger Security</span>
+            <div className="flex flex-col items-center justify-center text-center pb-2">
+              <Logo size={48} showText={true} horizontal={false} variant="gold" />
             </div>
 
             {/* View Switch */}
             <div className="flex border-b border-gray-100 text-center text-xs text-gray-450 select-none">
               <button
                 id="auth-view-login-btn"
-                onClick={() => { setIsLoginView(true); setErrorMsg(""); }}
+                onClick={() => { setIsLoginView(true); setErrorMsg(""); setPassword(""); }}
                 className={`w-1/2 pb-3 cursor-pointer transition-colors uppercase tracking-widest font-semibold ${
                   isLoginView ? "border-[#C9A227] border-b-2 text-[#0B1F3A]" : "text-gray-400 hover:text-black"
                 }`}
@@ -176,7 +181,7 @@ export default function AuthModal({ onClose, onSuccess }: AuthModalProps) {
               </button>
               <button
                 id="auth-view-register-btn"
-                onClick={() => { setIsLoginView(false); setErrorMsg(""); }}
+                onClick={() => { setIsLoginView(false); setErrorMsg(""); setPassword(""); }}
                 className={`w-1/2 pb-3 cursor-pointer transition-colors uppercase tracking-widest font-semibold ${
                   !isLoginView ? "border-[#C9A227] border-b-2 text-[#0B1F3A]" : "text-gray-400 hover:text-black"
                 }`}
@@ -229,9 +234,22 @@ export default function AuthModal({ onClose, onSuccess }: AuthModalProps) {
                 <input
                   id="auth-email-input"
                   type="email"
-                  placeholder="student@veridian.edu"
+                  placeholder="student@veridien.edu"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  className="w-full bg-white border border-gray-200 px-3 py-2.5 text-xs text-gray-700 placeholder-gray-300 focus:outline-hidden focus:border-[#C9A227]"
+                />
+              </div>
+
+              {/* Password (Applicable to both) */}
+              <div>
+                <label className="block text-[9px] uppercase tracking-wider text-gray-400 font-bold mb-1.5">Institutional Access Password</label>
+                <input
+                  id="auth-password-input"
+                  type="password"
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
                   className="w-full bg-white border border-gray-200 px-3 py-2.5 text-xs text-gray-700 placeholder-gray-300 focus:outline-hidden focus:border-[#C9A227]"
                 />
               </div>
@@ -272,7 +290,7 @@ export default function AuthModal({ onClose, onSuccess }: AuthModalProps) {
             </form>
 
             <span className="text-[10px] text-center text-gray-300 block font-light leading-relaxed select-none">
-              By connecting, you authorize Veridian University to audit, generate, and cryptographically log and verify educational achievements in our registry.
+              By connecting, you authorize Veridien University to audit, generate, and cryptographically log and verify educational achievements in our registry.
             </span>
 
           </div>

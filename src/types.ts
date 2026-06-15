@@ -124,6 +124,7 @@ export interface User {
   isVerified: boolean;
   verificationCode?: string;
   isAdmin: boolean;
+  passwordHash?: string;
 }
 
 export interface CourseEnrollment {
