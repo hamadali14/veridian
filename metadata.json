@@ -1,0 +1,6 @@
+{
+  "name": "Veridian University",
+  "description": "A premium, minimalist luxury online university platform featuring professional academic courses, rigorous assessments, and fully-verifiable digital certificates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
